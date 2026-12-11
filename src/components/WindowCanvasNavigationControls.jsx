@@ -19,8 +19,8 @@ const classes = {
   navContainer: `${PREFIX}-navContainer`,
   canvasPosition: `${PREFIX}-canvasPosition`,
   squareButton: `${PREFIX}-squareButton`,
-  edgeButtonLeft: `${PREFIX}-edgeButtonLeft`,
-  edgeButtonRight: `${PREFIX}-edgeButtonRight`,
+  squareButtonLeft: `${PREFIX}-squareButtonLeft`,
+  squareButtonRight: `${PREFIX}-squareButtonRight`,
   canvasLabel: `${PREFIX}-canvasLabel`,
   canvasInput: `${PREFIX}-canvasInput`,
 };
@@ -80,16 +80,15 @@ const StyledPaper = styled(Paper, {
     borderRadius: 0,
     borderColor: "lightgrey",
     borderStyle: "solid",
-    borderWidth: "0px 1px 0px 1px",
     padding: "3px",
   },
 
-  [`& .${classes.edgeButtonLeft}`]: {
-    borderWidth: "0",
+  [`& .${classes.squareButtonLeft}`]: {
+    borderRightWidth: "1px",
   },
 
-  [`& .${classes.edgeButtonRight}`]: {
-    borderWidth: "0",
+  [`& .${classes.squareButtonRight}`]: {
+    borderLeftWidth: "1px",
   },
 
   [`& .${classes.canvasLabel}`]: {
@@ -181,7 +180,7 @@ const WindowCanvasNavigationControls = ({
               aria-label={t("firstPage")}
               className={classNames(
                 classes.squareButton,
-                classes.edgeButtonLeft,
+                classes.squareButtonLeft,
               )}
               disabled={!hasPreviousCanvas}
               onClick={() => setCanvasIndex(0)}
@@ -191,7 +190,10 @@ const WindowCanvasNavigationControls = ({
           )}
           <MiradorMenuButton
             aria-label={t("previousPage")}
-            className={classes.squareButton}
+            className={classNames(
+              classes.squareButton,
+              classes.squareButtonLeft,
+            )}
             disabled={!hasPreviousCanvas}
             onClick={setPreviousCanvas}
           >
@@ -237,7 +239,10 @@ const WindowCanvasNavigationControls = ({
           </label>
           <MiradorMenuButton
             aria-label={t("nextPage")}
-            className={classes.squareButton}
+            className={classNames(
+              classes.squareButton,
+              classes.squareButtonRight,
+            )}
             disabled={!hasNextCanvas}
             onClick={setNextCanvas}
           >
@@ -248,7 +253,7 @@ const WindowCanvasNavigationControls = ({
               aria-label={t("lastPage")}
               className={classNames(
                 classes.squareButton,
-                classes.edgeButtonRight,
+                classes.squareButtonRight,
               )}
               disabled={!hasNextCanvas}
               onClick={() => setCanvasIndex(numCanvases - 1)}
